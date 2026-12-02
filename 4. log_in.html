@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routocin</title>
+    <link rel="icon" href="media/earth_planet_icon_263082.ico" type="image/ico">
+    <style>
+    body {
+        /* Background Image*/
+        background-image: url("media/nasa-Q1p7bh3SHj8-unsplash.jpg");
+        background-size: cover;       /* Scales the image to fill the screen */
+        background-repeat: no-repeat; /* Prevents the image from tiling */
+        background-position: center;  /* Centers the image */
+        background-attachment: fixed; /* Keeps the image still while scrolling */
+        /* Container in middle*/
+        display: flex;
+        justify-content: center; /* Centers horizontally */
+        align-items: center;     /* Centers vertically */
+        min-height: 100vh;       /* Makes the body full screen height */
+        margin: 0;               /* Removes default browser spacing */
+    }
+    h2{
+        display: inline-block;
+        font-family: Press_Start_2P; 
+        color: white;
+    }
+    @font-face{
+        font-family: Press_Start_2P;
+        src: url(Press_Start_2P/PressStart2P-Regular.ttf);
+    }
+    @font-face{
+        font-family: Mojang-Reguar;
+        src: url(mojang/Mojang-Regular.ttf);
+    }
+    @font-face{
+        font-family: Mojang-Bold;
+        src: url(mojang/Mojang-Bold.ttf);
+    }
+    label{
+        color: white;
+    }
+
+    button{
+        background-color: white;
+        color: rgb(0, 0, 0);
+        font-family: Press_Start_2P;
+        border-radius: 5px;
+        padding: 5px;
+    }
+
+    form{
+        border: none;
+        border-radius: 10px;
+        background-color: rgb(100, 148, 86);
+        width: 350px;
+        padding: 20px;
+        margin: 20px auto;
+        box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Grid overlay container inside the form */
+    .grid {
+        padding: 15px;
+        margin: 15px 0;
+        background-image: 
+            linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+        background-size: 32px 32px;
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    a{
+        color: rgb(202, 202, 27);
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    }
+    label, p{
+        font-family: Mojang-Reguar;
+    }
+    input{
+        background-color: gainsboro;
+    }
+    </style>
+</head>
+<body>
+    <!--Form-->
+    <form>
+        <h2><u>Log</u> In</h2><br>
+        <a href="3. sign_up.html">New here?</a><br>
+        
+        <!--Grid element wrapping your inputs-->
+        <div class="grid">
+            <!--Email-->
+            <label for="email" style="color: rgb(222, 216, 17);">Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="routocin@gmail.com" autofocus><br><br>
+            <!--Pw-->
+            <label for="pw" style="color: rgb(222, 216, 17);">Password:</label><br>
+            <input type="password" id="pw" name="pw"><br>
+        </div>
+
+        <!--Submit-->
+        <button type="button" onclick="window.location.href='5. profile.html'">Go!</button>
+    </form>
+</body>
+</html>

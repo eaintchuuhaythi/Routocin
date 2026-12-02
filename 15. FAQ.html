@@ -1,0 +1,228 @@
+<!doctype html>
+<html>
+  <head>
+    <title>FAQ</title>
+
+    <link rel="icon" href="media/earth_planet_icon_263082.ico">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+      body {
+            /* Background*/
+            background-image: url("media/nasa-Q1p7bh3SHj8-unsplash.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+      @font-face {
+        font-family: Press_Start_2P;
+        src: url(Press_Start_2P/PressStart2P-Regular.ttf);
+      }
+
+      @font-face {
+        font-family: Mojang-Bold;
+        src: url(mojang/Mojang-Bold.ttf);
+      }
+
+      @font-face {
+        font-family: Mojang-Regular;
+        src: url(mojang/Mojang-Regular.ttf);
+      }
+.main-nav {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  margin: 10px;
+  padding: 5px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  padding: 10px;
+  font-family: "Press_Start_2P", monospace;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  color: darkgreen;
+}
+
+.main-nav img {
+  width: 50px;
+  height: 50px;
+  border: 1px solid white;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+      h1 {
+        margin: 30px auto;
+        color: #9affab;
+        text-align: center;
+        word-spacing: Press_Start_2P;
+      }
+
+      .FAQ {
+        color: #c5d3c6;
+        font-size: 18px;
+        font-family: Mojang-Bold;
+        word-spacing: 10px;
+      }
+
+      .faq {
+        background-color: #1c291d;
+        border: 2px solid #174929;
+        padding: 20px;
+        margin: 20px;
+      }
+
+      summary {
+        color: #9affab;
+        font-size: 20px;
+        padding: 10px;
+        font-family: Mojang-Bold;
+        word-spacing: 10px;
+      }
+
+      details {
+        border-bottom: 1px solid #454558;
+        padding: 10px;
+        font-family: Mojang-Regular;
+      }
+
+      a {
+        color: #9affab;
+      }
+
+      p{
+        color: white;
+        word-spacing: 10px;
+      }
+
+      /*Footer*/
+        footer {
+            background-color: darkgreen;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 15px 30px;
+        }
+        
+        .footer-nav {
+            position: absolute;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            font-family: Mojang-Regular;
+            font-size: 12px;
+        }
+
+        .footer-nav a{
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-nav a:hover{
+            color: rgb(145, 202, 46);
+        }
+    </style>
+  </head>
+
+  <body>
+
+    <nav class="main-nav">
+    <img src="media/earth_planet_icon_263082.ico" alt="Logo">
+    <a href="6_home.html" class="home">Home</a>
+    <a href="5. profile.html" class="pfp">Profile</a>
+    <a href="18. bio.html">Bio</a>
+    <a href="10. a&b.html">Articles & Blogs</a>
+    <a href="11. chat.html">Chat</a>
+    <a href="12. notifications.html">Notifications</a>
+    <a href="13. sticky notes.html">Sticky Notes</a>
+    <a href="14. reviews.html">Reviews</a>
+    </nav>
+
+    <h1 style="font-family: Press_Start_2P;">FAQ</h1>
+
+    <p align="center" class="FAQ">Frequently Asked Questions</p>
+
+    <div class="faq">
+      <details>
+        <summary>What is this app?</summary>
+        <p>
+          This app is a place where you can share ideas, connect with others and
+          join discussions.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do I use the forum?</summary>
+        <p>
+          You can view other people's discussions, share your own ideas and
+          reply to other users.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do notifications work?</summary>
+        <p>
+          Notifications let you know when someone replies to your discussion or
+          interacts with you.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I edit my profile?</summary>
+        <p>
+          Yes, you can change your profile information and update it whenever
+          you want.
+        </p>
+      </details>
+
+      <details>
+        <summary>Is my information safe?</summary>
+        <p>
+          You should avoid sharing private information such as your password,
+          address or phone number.
+        </p>
+      </details>
+
+      <details>
+        <summary>What should I do if something isn't working?</summary>
+        <p>Try refreshing the page. If it still doesn't work, ask for help.</p>
+      </details>
+    </div>
+
+    <!--Footer-->
+    <footer style="margin-top: 170px;">
+        <p class="copyright" style="font-family: 'Times New Roman', Times, serif">&copy; 2026 Routocin</p>
+        <nav class="footer-nav">
+        <a href="15. FAQ.html">FAQ</a>
+        <a href="16. afh.html">Ask for help</a>
+        <a href="17. policies.html">Privacy Policy & Terms</a>
+        </nav>
+    </footer>
+  </body>
+</html>

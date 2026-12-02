@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routocin</title>
+    <link rel="icon" href="media/earth_planet_icon_263082.ico" type="image/ico">
+    <!-- Google Fonts for retro pixel art aesthetic matching the image -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Press Start 2P', monospace;
+            background-color: #191919;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+ 
+        /* Subtle grid background pattern precisely positioned */
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, #252525 1px, transparent 1px),
+                linear-gradient(to bottom, #252525 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+ 
+        /* Grid section overlays to match screenshot's specific left and right grid visibility */
+        .grid-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 240px;
+            pointer-events: none;
+        }
+ 
+        .grid-right {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 180px;
+            height: 280px;
+            pointer-events: none;
+        }
+ 
+        /* Top thin horizontal line matching image color tone */
+        .top-divider {
+            height: 2px;
+            background-color: #3f6044AA;
+            width: 100%;
+            max-width: 780px;
+        }
+ 
+        /* Main green card container */
+        .registration-card {
+            background-color: #1e6d3b;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            position: relative;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .registration-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+ 
+        /* Upper button: muted olive green */
+        .btn-create {
+            background-color: #5d8750;
+            color: #ffffff;
+            transition: all 0.15s ease;
+        }
+ 
+        .btn-create:hover {
+            background-color: #6a9a5b;
+        }
+ 
+        /* Lower button: light sage / off-white */
+        .btn-login {
+            background-color: #d1e2cb;
+            color: #385132;
+            transition: all 0.15s ease;
+        }
+ 
+        .btn-login:hover {
+            background-color: #e1efe0;
+        }
+
+        .sign-up{
+            background-color: #649456;
+            color: #b5fe84;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: underline;
+        }
+
+        .log-in{
+            background-color: #d3e1d1;
+            color: #649456;
+            padding: 6px;
+            border-radius: 5px;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+ 
+    <!-- Left & Right Grid Overlay sections for 1-to-1 fidelity -->
+    <div class="grid-left bg-grid"></div>
+    <div class="grid-right bg-grid"></div>
+ 
+    <!-- Container wrapper -->
+    <div class="w-full max-w-4xl px-4 py-8 flex flex-col items-center justify-center z-10">
+ 
+        <!-- Top divider line -->
+        <div class="top-divider mb-8"></div>
+ 
+        <!-- Header title -->
+        <h1 class="text-2xl sm:text-3xl md:text-4xl text-center font-normal tracking-wide text-white mb-10">
+            Registration
+        </h1>
+ 
+        <!-- Main Registration Box -->
+        <div class="registration-card w-full max-w-[720px] h-[340px] sm:h-[350px] rounded-none flex relative overflow-hidden">
+ 
+            <!-- Left Black Vertical Banner with Accurate Skull SVG -->
+            <div class="w-[75px] sm:w-[85px] h-[160px] sm:h-[175px] bg-black flex items-start justify-center flex-shrink-0 z-20 pt-6">
+                <!-- SVG Skull Icon precisely matching zoomed-in reference image -->
+                <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 sm:w-16 sm:h-16">
+                    <!-- Skull Base Shape (Dark Green Fill with Light Green Outline/Stroke) -->
+                    <path d="M 50 12
+                             C 24 12, 12 28, 12 50
+                             C 12 59, 20 62, 25 63
+                             L 27 63
+                             L 27 75
+                             C 27 78, 30 79, 34 79
+                             L 38 79
+                             C 39 79, 41 73, 44 73
+                             C 47 73, 49 79, 50 79
+                             C 51 79, 53 73, 56 73
+                             C 59 73, 61 79, 62 79
+                             L 66 79
+                             C 70 79, 73 78, 73 75
+                             L 73 63
+                             L 75 63
+                             C 80 62, 88 59, 88 50
+                             C 88 28, 76 12, 50 12 Z"
+                          fill="#2a7b3e"
+                          stroke="#72ab67"
+                          stroke-width="4.5"
+                          stroke-linejoin="round"
+                          stroke-linecap="round"/>
+ 
+                    <!-- Light Green Oval Left Eye -->
+                    <ellipse cx="36" cy="47" rx="9" ry="12" fill="#72ab67"/>
+ 
+                    <!-- Light Green Oval Right Eye -->
+                    <ellipse cx="64" cy="47" rx="9" ry="12" fill="#72ab67"/>
+ 
+                    <!-- Light Green Teardrop Nose Hole -->
+                    <path d="M 50 51 C 47.5 56, 46.5 59, 50 63 C 53.5 59, 52.5 56, 50 51 Z" fill="#72ab67"/>
+                </svg>
+            </div>
+ 
+            <!-- Content Area inside Green Box -->
+            <div class="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 text-center -ml-[75px] sm:-ml-[85px]">
+               
+                <!-- Subtitle Text -->
+                <p class="text-xs sm:text-sm md:text-base leading-relaxed text-white max-w-[340px] mb-6 sm:mb-8 font-normal tracking-wider">
+                    Join us today and<br>get started!
+                </p>
+ 
+                <!-- Action Buttons Container -->
+                <div class="flex flex-col gap-4 w-full max-w-[250px] sm:max-w-[270px]">
+                   
+                    <!-- Create An Account Button -->
+                    <a href="3. sign_up.html" class="sign-up">Create an account</a>
+ 
+                    <!-- Log In Button -->
+                    <a href="4. log_in.html" class="log-in">Log In</a>
+ 
+                </div>
+ 
+            </div>
+ 
+        </div>
+ 
+    </div>
+ 
+</body>
+</html>
+ 

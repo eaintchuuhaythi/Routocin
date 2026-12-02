@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Routocin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<link rel="icon" href="media/earth_planet_icon_263082.ico" type="image">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background-color: #000000;
+    color: white;
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+@font-face {
+    font-family: Mojang-Regular;
+    src: url(mojang/Mojang-Regular.ttf);
+}
+
+@font-face {
+    font-family: Press_Start_2P;
+    src: url(Press_Start_2P/PressStart2P-Regular.ttf);
+}
+/*Navigation*/
+.main-nav {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  margin: 10px;
+  padding: 5px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  padding: 10px;
+  font-family: "Press_Start_2P", monospace;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  color: darkgreen;
+}
+
+.main-nav img {
+  width: 50px;
+  height: 50px;
+  border: 1px solid white;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+.container {
+    width: 95%;
+    max-width: 1450px;
+    margin: 35px auto;
+}
+
+.page-title {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.page-subtitle {
+    font-family: 'VT323', monospace;
+    font-size: 26px;
+    color: #cccccc;
+    margin-bottom: 25px;
+}
+
+.layout {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.left-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+}
+
+.main-feed {
+    flex: 1;
+    min-width: 0;
+}
+
+.right-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+}
+
+.panel, .post-card {
+    background-color: rgba(0,0,0,0.58);
+    border: 1px solid #777777;
+    padding: 18px;
+}
+
+.panel-title {
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+.category {
+    padding: 12px 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    color: #dddddd;
+}
+
+.category.active,
+.category:hover {
+    background-color: rgba(255,255,255,0.14);
+    color: white;
+}
+
+.category-count {
+    color: #aaaaaa;
+}
+
+.trending {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #555555;
+}
+
+.trending p {
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    color: #cccccc;
+    padding: 6px 0;
+}
+
+.create-toggle {
+    width: 100%;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.7);
+    color: white;
+    border: 1px solid #777777;
+    font-family: 'VT323', monospace;
+    font-size: 25px;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.create-box {
+    margin-bottom: 18px;
+}
+
+.create-box h3 {
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+.create-box input,
+.create-box textarea,
+.create-box select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(0,0,0,0.8);
+    color: white;
+    border: 1px solid #777777;
+    font-family: 'VT323', monospace;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.create-box textarea {
+    height: 120px;
+}
+
+.create-box select option {
+    background-color: #111111;
+}
+
+.publish-btn {
+    padding: 12px 18px;
+    background-color: #333333;
+    border: 1px solid #aaaaaa;
+    color: white;
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(0,0,0,0.75);
+    color: white;
+    border: 1px solid #777777;
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.sort-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.sort-btn {
+    padding: 9px 13px;
+    background-color: rgba(0,0,0,0.75);
+    color: white;
+    border: 1px solid #777777;
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+}
+
+.sort-btn.active {
+    background-color: #444444;
+}
+
+.post-card {
+    margin-bottom: 15px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #888888;
+    border-radius: 50%;
+    background-color: #222222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.post-user {
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.post-title {
+    font-family: 'VT323', monospace;
+    font-size: 28px;
+    margin-top: 18px;
+}
+
+.post-content {
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    line-height: 1.5;
+    color: #dddddd;
+    margin-top: 10px;
+}
+
+.post-tag {
+    display: inline-block;
+    border: 1px solid #777777;
+    padding: 5px 10px;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    margin-top: 12px;
+    color: #dddddd;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-top: 1px solid #444444;
+    padding-top: 13px;
+    margin-top: 17px;
+}
+
+.action-btn {
+    color: #cccccc;
+    background-color: transparent;
+    border: none;
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+}
+
+.delete-btn {
+    margin-left: auto;
+}
+
+.comments-section {
+    margin-top: 15px;
+    border-top: 1px solid #555555;
+    padding-top: 15px;
+}
+
+.comment {
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+    color: #dddddd;
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+.comment strong {
+    color: white;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.comment-form input {
+    flex: 1;
+    min-width: 0;
+    background-color: #050505;
+    border: 1px solid #777777;
+    color: white;
+    padding: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+}
+
+.comment-form button {
+    padding: 10px 14px;
+    background-color: #333333;
+    color: white;
+    border: 1px solid #888888;
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+}
+
+.online-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #9ddd9d;
+}
+
+.trend-tag {
+    display: inline-block;
+    border: 1px solid #777777;
+    padding: 7px 10px;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    margin: 4px;
+}
+
+.right-panel {
+    margin-bottom: 18px;
+}
+
+.right-message {
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    color: #dddddd;
+    line-height: 1.7;
+    text-align: center;
+}
+
+@media(max-width:1100px) {
+    .right-sidebar {
+        display: none;
+    }
+}
+
+@media(max-width:750px) {
+    .left-sidebar,
+    .nav-links {
+        display: none;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .page-title {
+        font-size: 13px;
+    }
+}
+
+/*Footer*/
+        footer {
+            background-color: darkgreen;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 15px 30px;
+        }
+        
+        .footer-nav {
+            position: absolute;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            font-family: Mojang-Regular;
+            font-size: 12px;
+        }
+
+        .footer-nav a{
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-nav a:hover{
+            color: rgb(145, 202, 46);
+        }
+
+</style>
+</head>
+
+<body>
+
+<nav class="main-nav">
+    <img src="media/earth_planet_icon_263082.ico" alt="Logo">
+    <a href="6_home.html" class="home">Home</a>
+    <a href="5. profile.html" class="pfp">Profile</a>
+    <a href="18. bio.html">Bio</a>
+    <a href="10. a&b.html">Articles & Blogs</a>
+    <a href="11. chat.html">Chat</a>
+    <a href="12. notifications.html">Notifications</a>
+    <a href="13. sticky notes.html">Sticky Notes</a>
+    <a href="14. reviews.html">Reviews</a>
+    </nav>
+
+<div class="container">
+
+    <h1 class="page-title">FORUM</h1>
+
+    <p class="page-subtitle">
+        Share your thoughts. Start conversations. Be yourself.
+    </p>
+
+    <div class="layout">
+
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="panel left-sidebar">
+
+            <h3 class="panel-title">CATEGORIES</h3>
+
+            <div class="category active">
+                <span>All Posts</span>
+                <span class="category-count">7</span>
+            </div>
+
+            <div class="category">
+                <span>General</span>
+                <span class="category-count">0</span>
+            </div>
+
+            <div class="category">
+                <span>Music</span>
+                <span class="category-count">1</span>
+            </div>
+
+            <div class="category">
+                <span>Gaming</span>
+                <span class="category-count">1</span>
+            </div>
+
+            <div class="category">
+                <span>School</span>
+                <span class="category-count">2</span>
+            </div>
+
+            <div class="category">
+                <span>Life & Thoughts</span>
+                <span class="category-count">1</span>
+            </div>
+
+            <div class="category">
+                <span>Random</span>
+                <span class="category-count">2</span>
+            </div>
+
+            <div class="trending">
+                <h3 class="panel-title">TRENDING TOPICS</h3>
+                <p>#kpop</p>
+                <p>#schoolhelp</p>
+                <p>#gaming</p>
+                <p>#life</p>
+                <p>#aesthetic</p>
+            </div>
+
+        </aside>
+
+        <!-- MAIN FEED -->
+
+        <main class="main-feed">
+
+            <button class="create-toggle">
+                + ADD DISCUSSION
+            </button>
+
+            <section class="panel create-box">
+
+                <h3>CREATE A DISCUSSION</h3>
+
+                <input type="text"
+                maxlength="100"
+                placeholder="Discussion title...">
+
+                <textarea maxlength="3000"
+                placeholder="Write something..."></textarea>
+
+                <select>
+                    <option>General</option>
+                    <option>Music</option>
+                    <option>Gaming</option>
+                    <option>School</option>
+                    <option>Life & Thoughts</option>
+                    <option>Random</option>
+                </select>
+
+                <input type="text"
+                maxlength="30"
+                placeholder="Tag (optional, without #)">
+
+                <button class="publish-btn">
+                    PUBLISH DISCUSSION
+                </button>
+
+            </section>
+
+            <input class="search-input"
+            type="text"
+            placeholder="Search discussions...">
+
+            <div class="sort-bar">
+                <button class="sort-btn active">Latest</button>
+                <button class="sort-btn">Popular</button>
+                <button class="sort-btn">Most Replies</button>
+            </div>
+
+            <div id="posts">
+
+                <!-- POST 1 -->
+
+                <article class="post-card">
+
+                    <div class="post-header">
+                        <div class="avatar">M</div>
+                        <div class="post-user">momo</div>
+                    </div>
+
+                    <div class="post-title">
+                        Anyone play roblox or any games?
+                    </div>
+
+                    <div class="post-content">
+                        I've been looking for new songs to listen to.
+                        Drop your current favorite songs!
+                    </div>
+
+                    <span class="post-tag">Music</span>
+                    <span class="post-tag">#music</span>
+
+                    <div class="post-actions">
+                        <button class="action-btn">Like 24</button>
+                        <button class="action-btn">2 Replies</button>
+                    </div>
+
+                    <div class="comments-section">
+                        <div class="comment">
+                            <strong>luna</strong>: mobile legends
+                        </div>
+
+                        <div class="comment">
+                            <strong>nyxie</strong>: yese i do play roblox. acc?
+                        </div>
+
+                        <div class="comment-form">
+                            <input placeholder="Write a reply...">
+                            <button>SEND</button>
+                        </div>
+                    </div>
+
+                </article>
+
+                <!-- POST 2 -->
+
+                <article class="post-card">
+
+                    <div class="post-header">
+                        <div class="avatar">L</div>
+                        <div class="post-user">luna</div>
+                    </div>
+
+                    <div class="post-title">
+                        am i the only one who gets stressed about exams
+                    </div>
+
+                    <div class="post-content"></div>
+
+                    <span class="post-tag">School</span>
+                    <span class="post-tag">#schoolhelp</span>
+
+                    <div class="post-actions">
+                        <button class="action-btn">Like 16</button>
+                        <button class="action-btn">2 Replies</button>
+                    </div>
+
+                    <div class="comments-section">
+                        <div class="comment">
+                            <strong>momo</strong>: literally same
+                        </div>
+
+                        <div class="comment">
+                            <strong>cloud9</strong>: taking breaks actually helps me
+                        </div>
+
+                        <div class="comment-form">
+                            <input placeholder="Write a reply...">
+                            <button>SEND</button>
+                        </div>
+                    </div>
+
+                </article>
+
+                <!-- POST 3 -->
+
+                <article class="post-card">
+
+                    <div class="post-header">
+                        <div class="avatar">S</div>
+                        <div class="post-user">starrynight</div>
+                    </div>
+
+                    <div class="post-title">Bleach</div>
+
+                    <div class="post-content">
+                        Nothing beats bleach mann it's peakk
+                    </div>
+
+                    <span class="post-tag">Random</span>
+                    <span class="post-tag">#anime</span>
+
+                    <div class="post-actions">
+                        <button class="action-btn">Like 30</button>
+                        <button class="action-btn">0 Replies</button>
+                    </div>
+
+                </article>
+
+                <!-- POST 4 -->
+
+                <article class="post-card">
+
+                    <div class="post-header">
+                        <div class="avatar">N</div>
+                        <div class="post-user">nyxie</div>
+                    </div>
+
+                    <div class="post-title">
+                        drop your current fav games !!
+                    </div>
+
+                    <div class="post-content">
+                        I need something new to play because I'm bored
+                    </div>
+
+                    <span class="post-tag">Gaming</span>
+                    <span class="post-tag">#gaming</span>
+
+                    <div class="post-actions">
+                        <button class="action-btn">Like 21</button>
+                        <button class="action-btn">0 Replies</button>
+                    </div>
+
+                </article>
+
+                <!-- POST 5 -->
+
+                <article class="post-card">
+
+                    <div class="post-header">
+                        <div class="avatar">C</div>
+                        <div class="post-user">cloud9</div>
+                    </div>
+
+                    <div class="post-title">
+                        what made you happy today?
+                    </div>
+
+                    <div class="post-content">
+                        Can anybody recommend me some books?
+                    </div>
+
+                    <span class="post-tag">Life</span>
+                    <span class="post-tag">#books</span>
+
+                    <div class="post-actions">
+                        <button class="action-btn">Like 12</button>
+                        <button class="action-btn">0 Replies</button>
+                    </div>
+
+                </article>
+
+                <!-- POST 6 -->
+
+                <article class="post-card">
+
+                    <div class="post-header">
+                        <div class="avatar">O</div>
+                        <div class="post-user">orbit</div>
+                    </div>
+
+                    <div class="post-title">
+                        anyone have good study tips?
+                    </div>
+
+                    <div class="post-content">
+                        Share your study tips with everyone!
+                    </div>
+
+                    <span class="post-tag">School</span>
+                    <span class="post-tag">#schoolhelp</span>
+
+                    <div class="post-actions">
+                        <button class="action-btn">Like 8</button>
+                        <button class="action-btn">0 Replies</button>
+                    </div>
+
+                </article>
+
+                <!-- POST 7 -->
+
+                <article class="post-card">
+
+                    <div class="post-header">
+                        <div class="avatar">E</div>
+                        <div class="post-user">echo</div>
+                    </div>
+
+                    <div class="post-title">
+                        Anyone who play mlbb?(no darksystems)
+                    </div>
+
+                    <div class="post-content"></div>
+
+                    <span class="post-tag">Random</span>
+                    <span class="post-tag">#random</span>
+
+                    <div class="post-actions">
+                        <button class="action-btn">Like 17</button>
+                        <button class="action-btn">0 Replies</button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </main>
+
+        <!-- RIGHT SIDEBAR -->
+
+        <aside class="right-sidebar">
+
+            <section class="panel right-panel">
+
+                <h3 class="panel-title">ONLINE USERS</h3>
+
+                <div class="online-user">
+                    <span class="online-dot"></span>moonlight
+                </div>
+
+                <div class="online-user">
+                    <span class="online-dot"></span>stargirl
+                </div>
+
+                <div class="online-user">
+                    <span class="online-dot"></span>nyxie
+                </div>
+
+                <div class="online-user">
+                    <span class="online-dot"></span>cloud9
+                </div>
+
+                <p style="font-family:'VT323';font-size:20px;color:#aaaaaa;">
+                    +12 online
+                </p>
+
+            </section>
+
+            <section class="panel right-panel">
+
+                <h3 class="panel-title">TRENDING</h3>
+
+                <span class="trend-tag">#music</span>
+                <span class="trend-tag">#gaming</span>
+                <span class="trend-tag">#life</span>
+                <span class="trend-tag">#school</span>
+                <span class="trend-tag">#kpop</span>
+
+            </section>
+
+            <section class="panel right-panel">
+
+                <p class="right-message">
+                    GOOD VIBES
+                    <br>
+                    STAY CURIOUS
+                </p>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</div>
+
+<!--Footer-->
+    <footer>
+        <p class="copyright" style="font-family: 'Times New Roman', Times, serif;">&copy; 2026 Routocin</p>
+        <nav class="footer-nav">
+        <a href="15. FAQ.html">FAQ</a>
+        <a href="16. afh.html">Ask for help</a>
+        <a href="17. policies.html">Privacy Policy & Terms</a>
+        </nav>
+    </footer>
+
+</body>
+</html>

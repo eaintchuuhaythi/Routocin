@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routocin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Background*/
+            background-image: url("media/nasa-Q1p7bh3SHj8-unsplash.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /*Fonts*/
+
+        @font-face {
+            font-family: 'Press_Start_2P';
+            src: url('Press_Start_2P/PressStart2P-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face{
+        font-family: Mojang-Regular;
+        src: url(mojang/Mojang-Regular.ttf);}
+
+        @font-face{
+        font-family: Mojang-Bold;
+        src: url(mojang/Mojang-Bold.ttf);}
+
+        /*Navigation*/
+.main-nav {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  margin: 10px;
+  padding: 5px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  padding: 10px;
+  font-family: "Press_Start_2P", monospace;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  color: darkgreen;
+}
+
+.main-nav img {
+  width: 50px;
+  height: 50px;
+  border: 1px solid white;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+        .pfp {
+            color: darkgreen;
+        }
+
+        form img{
+        width: 300px;
+        height: 300px;
+        border: 1px solid white;
+        border-radius: 50%;
+        text-align: center;
+        margin: 0 auto; /* Centers the image */
+        }
+        form{
+            background-color: rgb(50, 67, 30);
+            border: none;
+            border-radius: 10px;
+            width: 350px;
+            padding: 20px;
+            margin: 20px auto;
+            box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.7);
+        }
+        form label{
+            color: rgb(222, 216, 17);
+        }
+        input{
+            width: 270px;
+            padding: 5px;
+        }
+        .grid {
+        padding: 15px;
+        margin: 15px 0;
+        background-image: 
+            linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+        background-size: 32px 32px;
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    @font-face{
+        font-family: Press_Start_2P;
+        src: url(Press_Start_2P/PressStart2P-Regular.ttf);
+    }
+    @font-face{
+        font-family: Mojang-Reguar;
+        src: url(mojang/Mojang-Regular.ttf);
+    }
+    @font-face{
+        font-family: Mojang-Bold;
+        src: url(mojang/Mojang-Bold.ttf);
+    }
+    button{
+        background-color: white;
+        color: rgb(0, 0, 0);
+        font-family: Press_Start_2P;
+        border-radius: 5px;
+        padding: 5px;
+    }
+
+        /*Footer*/
+        footer {
+            background-color: darkgreen;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 15px 30px;
+        }
+        
+        .footer-nav {
+            position: absolute;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            font-family: Mojang-Regular;
+            font-size: 12px;
+        }
+
+        .footer-nav a{
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-nav a:hover{
+            color: rgb(145, 202, 46);
+        }
+    </style>
+    <link rel="icon" href="media/earth_planet_icon_263082.ico" type="image/x-icon">
+</head>
+<body></body>
+    <nav class="main-nav">
+    <img src="media/earth_planet_icon_263082.ico" alt="Logo">
+    <a href="6_home.html" class="home">Home</a>
+    <a href="5. profile.html" class="pfp">Profile</a>
+    <a href="18. bio.html">Bio</a>
+    <a href="10. a&b.html">Articles & Blogs</a>
+    <a href="11. chat.html">Chat</a>
+    <a href="12. notifications.html">Notifications</a>
+    <a href="13. sticky notes.html">Sticky Notes</a>
+    <a href="14. reviews.html">Reviews</a>
+    </nav>
+
+    <form>
+        <img src="media/illustration-of-human-icon-user-symbol-icon-modern-design-on-blank-background-free-vector.jpg" alt="profile picture"><br><br><br>
+
+        <!--Grid element wrapping your inputs-->
+        <div class="grid">
+            <!--Pfp-->
+            <label for="name file">Upload profile picture:</label>
+        <input type="file" id="name file" name="file"><br><br>
+            <!--Name-->
+            <label for="name" style="color: rgb(222, 216, 17);">Name:</label><br>
+            <input type="text" id="name" name="name" placeholder="Nico Robin" autofocus><br><br>
+            <!--Username-->
+            <label for="user" style="color: rgb(222, 216, 17);">Username:</label><br>
+            <input type="text" id="user" name="user"><br><br>
+            <!--Bio-->
+            <label for="bio" style="color: rgb(222, 216, 17);">Bio:</label><br>
+            <input type="text" id="bio" name="bio" placeholder="I watched One Piece!"><br>
+        </div>
+        <!--Submit-->
+        <button type="button" onclick="window.location.href='6_home.html'">Go!</button>
+    </form>
+
+    <!--Footer-->
+    <footer>
+        <p class="copyright">&copy; 2026 Routocin</p>
+        <nav class="footer-nav">
+        <a href="15. FAQ.html">FAQ</a>
+        <a href="16. afh.html">Ask for help</a>
+        <a href="17. policies.html">Privacy Policy & Terms</a>
+        </nav>
+    </footer>
+</body>
+</html>

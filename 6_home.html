@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routocin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Background*/
+            background-image: url("media/nasa-Q1p7bh3SHj8-unsplash.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /*Fonts*/
+
+        @font-face {
+            font-family: 'Press_Start_2P';
+            src: url('Press_Start_2P/PressStart2P-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face{
+        font-family: Mojang-Regular;
+        src: url(mojang/Mojang-Regular.ttf);}
+
+        @font-face{
+        font-family: Mojang-Bold;
+        src: url(mojang/Mojang-Bold.ttf);}
+
+        /*Navigation*/
+.main-nav {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  margin: 10px;
+  padding: 5px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  padding: 10px;
+  font-family: "Press_Start_2P", monospace;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  color: darkgreen;
+}
+
+.main-nav img {
+  width: 50px;
+  height: 50px;
+  border: 1px solid white;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+        /*Main*/
+        main{
+            margin: 100px auto;
+            display:flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .home{
+            color: darkgreen;
+        }
+        .streaming{
+            width: 25%;
+            height: 500px;
+            border: 1px solid white;
+            background-image: url(https://www.eaemadrid.com/sites/eaemadrid.com/files/styles/img_style_10_9_480/public/images/image3_8.jpg.webp?itok=bZLSRb5M);
+        }
+        .forum{
+            width: 25%;
+            border: 1px solid white;
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXlQwvJUNihZA0TA4tjxGpdJ3bbAhPXUJrqAToTTZdBen6XCFA8mq53UCG&s=10);
+        }
+        .library{
+            width: 25%;
+            border: 1px solid white;
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgT0qP574TLDL6VR-HiKVZ7NM__SJe2u7YKfAoiaetaIrrxcZObnnYFCA&s=10);
+        }
+        div a {
+            text-decoration: none;
+            color: rgb(255, 255, 255);
+            padding: 10px;
+            font-family: 'Press_Start_2P', monospace; /* Removed font-weight: bold */
+            display: block;
+            margin-top: 50%;
+        }
+
+        .streaming, .forum, .library{
+            width: 33;
+            text-align: center;
+        }
+
+        .streaming a{
+            background-color: rgba(23, 67, 34, 0.5);
+            width: 200px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin: 10px 10px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .streaming:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+        
+        .forum a{
+            background-color: rgba(23, 67, 34, 0.5);
+            width: 100px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin: 10px 10px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .forum:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+        
+        .library a{
+            background-color: rgba(23, 67, 34, 0.5);
+            width: 150px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin: 10px 10px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .library:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+
+        /*Footer*/
+        footer {
+            background-color: darkgreen;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 15px 30px;
+        }
+        
+        .footer-nav {
+            position: absolute;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            font-family: Mojang-Regular;
+            font-size: 12px;
+        }
+
+        .footer-nav a{
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-nav a:hover{
+            color: rgb(145, 202, 46);
+        }
+
+    </style>
+    <link rel="icon" href="media/earth_planet_icon_263082.ico" type="image/x-icon">
+</head>
+<body>
+    <nav class="main-nav">
+    <img src="media/earth_planet_icon_263082.ico" alt="Logo">
+    <a href="6_home.html" class="home">Home</a>
+    <a href="5. profile.html" class="pfp">Profile</a>
+    <a href="18. bio.html">Bio</a>
+    <a href="10. a&b.html">Articles & Blogs</a>
+    <a href="11. chat.html">Chat</a>
+    <a href="12. notifications.html">Notifications</a>
+    <a href="13. sticky notes.html">Sticky Notes</a>
+    <a href="14. reviews.html">Reviews</a>
+    </nav>
+
+    <!--Main-->
+    <main>
+        <!--Streaming Panel-->
+    <div class="streaming">
+        <a href="7. streaming.html">Streaming</a>
+    </div>
+
+    <!--Forum Panel-->
+    <div class="forum">
+        <a href="8. forum.html">Forum</a>
+    </div>
+
+    <!--Library Panel-->
+    <div class="library">
+        <a href="9. library.html">Library</a>
+    </div>
+    </main>
+
+    <!--Footer-->
+    <footer>
+        <p class="copyright">&copy; 2026 Routocin</p>
+        <nav class="footer-nav">
+        <a href="15. FAQ.html">FAQ</a>
+        <a href="16. afh.html">Ask for help</a>
+        <a href="17. policies.html">Privacy Policy & Terms</a>
+        </nav>
+    </footer>
+</body>
+</html>

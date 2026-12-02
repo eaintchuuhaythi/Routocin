@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routocin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="icon" href="media/earth_planet_icon_263082.ico" type="image">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Press Start 2P", monospace;
+      background-color: #000000;
+      color: white;
+      min-height: 100vh;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), url("media/nasa-Q1p7bh3SHj8-unsplash.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    @font-face {
+      font-family: Mojang-Regular;
+      src: url(mojang/Mojang-Regular.ttf);
+    }
+
+    @font-face {
+      font-family: Press_Start_2P;
+      src: url(Press_Start_2P/PressStart2P-Regular.ttf);
+    }
+
+    /* Navigation */
+    .main-nav {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      margin: 10px;
+      padding: 5px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: rgb(255, 255, 255);
+      padding: 10px;
+      font-family: "Press_Start_2P", monospace;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    .main-nav a:hover {
+      color: darkgreen;
+    }
+
+    .main-nav img {
+      width: 50px;
+      height: 50px;
+      border: 1px solid white;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .container {
+      width: 95%;
+      margin: 35px auto;
+    }
+
+    .page-title {
+      font-size: 17px;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .page-subtitle {
+      font-family: 'VT323', monospace;
+      font-size: 26px;
+      color: #cccccc;
+      margin-bottom: 25px;
+    }
+
+    .chat-box {
+      display: flex;
+      height: 550px;
+      background-color: rgba(0, 0, 0, 0.7);
+      border: 1px solid gray;
+    }
+
+    .friends {
+      width: 30%;
+      padding: 15px;
+      border-right: 1px solid gray;
+    }
+
+    .friends-title {
+      font-size: 10px;
+      margin-bottom: 20px;
+    }
+
+    .friend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 5px;
+      border-bottom: 1px solid #444444;
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .friend:hover {
+      background-color: #333333;
+    }
+
+    .friend-icon {
+      width: 35px;
+      height: 35px;
+      border: 1px solid gray;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #222222;
+    }
+
+    .messages {
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 15px;
+      border-bottom: 1px solid gray;
+      font-family: 'VT323', monospace;
+      font-size: 25px;
+    }
+
+    .chat-area {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 12px;
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      border: 1px solid gray;
+    }
+
+    .received {
+      background-color: #282828;
+      align-self: flex-start;
+    }
+
+    .sent {
+      background-color: #505050;
+      align-self: flex-end;
+    }
+
+    .message-time {
+      font-size: 15px;
+      color: #aaaaaa;
+      margin-top: 5px;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 12px;
+      border-top: 1px solid gray;
+      gap: 10px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      background-color: #111111;
+      color: white;
+      border: 1px solid gray;
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+    }
+
+    .chat-input button {
+      padding: 10px 18px;
+      background-color: #333333;
+      color: white;
+      border: 1px solid gray;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      cursor: pointer;
+    }
+
+    .chat-input button:hover {
+      background-color: #555555;
+    }
+
+    @media (max-width: 750px) {
+      .nav-links {
+        display: none;
+      }
+
+      .chat-box {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .friends {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid gray;
+      }
+
+      .messages {
+        width: 100%;
+        height: 450px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: darkgreen;
+      color: white;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 15px 30px;
+    }
+
+    .footer-nav {
+      position: absolute;
+      right: 30px;
+      display: flex;
+      gap: 20px;
+      font-family: Mojang-Regular;
+      font-size: 12px;
+    }
+
+    .footer-nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .footer-nav a:hover {
+      color: rgb(145, 202, 46);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="main-nav">
+    <img src="media/earth_planet_icon_263082.ico" alt="Logo">
+    <a href="6_home.html" class="home">Home</a>
+    <a href="5. profile.html" class="pfp">Profile</a>
+    <a href="18. bio.html">Bio</a>
+    <a href="10. a&b.html">Articles &amp; Blogs</a>
+    <a href="11. chat.html">Chat</a>
+    <a href="12. notifications.html">Notifications</a>
+    <a href="13. sticky notes.html">Sticky Notes</a>
+    <a href="14. reviews.html">Reviews</a>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">CHAT</h1>
+    <p class="page-subtitle">Talk, share, and stay connected.</p>
+
+    <section class="chat-box">
+      <div class="friends">
+        <h3 class="friends-title">FRIENDS</h3>
+        <div class="friend">
+          <div class="friend-icon">☾</div> moonlight
+        </div>
+        <div class="friend">
+          <div class="friend-icon">✦</div> stargirl
+        </div>
+        <div class="friend">
+          <div class="friend-icon">☁</div> cloud9
+        </div>
+        <div class="friend">
+          <div class="friend-icon">♡</div> momo
+        </div>
+      </div>
+
+      <div class="messages">
+        <div class="chat-header">☾ moonlight</div>
+        <div class="chat-area">
+          <div class="message received">
+            Hey! How are you?
+            <p class="message-time">4:20 PM</p>
+          </div>
+          <div class="message sent">
+            I'm good! What about you?
+            <p class="message-time">4:21 PM</p>
+          </div>
+          <div class="message received">
+            Pretty good. What are you doing?
+            <p class="message-time">4:22 PM</p>
+          </div>
+        </div>
+
+        <form class="chat-input" action="#" method="get">
+          <input type="text" placeholder="Type a message..." autocomplete="off">
+          <button type="button">SEND</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="copyright" style="font-family: 'Times New Roman', Times, serif;">&copy; 2026 Routocin</p>
+    <nav class="footer-nav">
+      <a href="15. FAQ.html">FAQ</a>
+      <a href="16. afh.html">Ask for help</a>
+      <a href="17. policies.html">Privacy Policy &amp; Terms</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

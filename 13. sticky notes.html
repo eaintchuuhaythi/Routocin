@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Routocin</title>
+
+<link rel="icon" href="media/earth_planet_icon_263082.ico" type="image">
+ 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #555;
+    background-image: url("media/nasa-Q1p7bh3SHj8-unsplash.jpg");
+
+}
+
+@font-face {
+    font-family: Mojang-Regular;
+    src: url(mojang/Mojang-Regular.ttf);
+}
+
+@font-face {
+    font-family: Press_Start_2P;
+    src: url(Press_Start_2P/PressStart2P-Regular.ttf);
+}
+
+      /*Navigation*/
+.main-nav {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  margin: 10px;
+  padding: 5px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  padding: 10px;
+  font-family: "Press_Start_2P", monospace;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  color: darkgreen;
+}
+
+.main-nav img {
+  width: 50px;
+  height: 50px;
+  border: 1px solid white;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+ 
+/* Top breadcrumb */
+.top-bar {
+    height: 25px;
+    background: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 9px;
+    color: #aaa;
+}
+ 
+.top-bar a {
+    color: #999;
+    text-decoration: none;
+}
+ 
+/* Main heading */
+.heading {
+    text-align: center;
+    padding-top: 17px;
+    padding-bottom: 28px;
+}
+ 
+.heart {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 8px;
+}
+ 
+.heading h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: Press_Start_2P;
+}
+ 
+/* Wishlist table */
+.wishlist {
+    width: 98%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+ 
+.wishlist th {
+    text-align: left;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    height: 29px;
+    border-bottom: 1px solid #ddd;
+}
+ 
+.wishlist td {
+    height: 69px;
+    border-bottom: 1px solid #ddd;
+    font-size: 10px;
+    color: #777;
+}
+ 
+.wishlist th:nth-child(1),
+.wishlist td:nth-child(1) {
+    width: 9%;
+}
+ 
+.wishlist th:nth-child(2),
+.wishlist td:nth-child(2) {
+    width: 30%;
+}
+ 
+.wishlist th:nth-child(3),
+.wishlist td:nth-child(3) {
+    width: 20%;
+}
+ 
+.wishlist th:nth-child(4),
+.wishlist td:nth-child(4) {
+    width: 17%;
+}
+ 
+.wishlist th:nth-child(5),
+.wishlist td:nth-child(5) {
+    width: 24%;
+}
+ 
+/* Product information */
+.product {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+ 
+.product img {
+    width: 27px;
+    height: 39px;
+    object-fit: cover;
+    background: #ffffff;
+}
+ 
+.product-name {
+    color: #ffffff;
+    font-size: 10px;
+}
+ 
+/* Remove button */
+.remove {
+    border: none;
+    background: transparent;
+    color: #ccc;
+    font-size: 17px;
+    cursor: pointer;
+}
+ 
+.remove:hover {
+    color: #e45c5c;
+}
+ 
+/* Prices */
+.old-price {
+    text-decoration: line-through;
+    color: #ffffff;
+    margin-right: 3px;
+}
+ 
+.new-price {
+    color: #b9a64c;
+}
+ 
+.stock {
+    color: #ffffff;
+}
+ 
+/* Date and add to cart */
+.actions {
+    text-align: center;
+}
+ 
+.date {
+    font-size: 8px;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+ 
+.cart-button {
+    background: #659f9b;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 3px 15px;
+    font-size: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+ 
+.cart-button:hover {
+    background: #477d79;
+}
+ 
+/* Responsive layout */
+@media (max-width: 600px) {
+    .heading h1 {
+        font-size: 30px;
+    }
+ 
+    .wishlist {
+        width: 100%;
+    }
+ 
+    .wishlist th,
+    .wishlist td {
+        font-size: 9px;
+        padding: 5px;
+    }
+ 
+    .product {
+        gap: 6px;
+    }
+ 
+    .product img {
+        width: 22px;
+        height: 32px;
+    }
+ 
+    .cart-button {
+        padding: 4px 8px;
+        font-size: 8px;
+    }
+ 
+    .date {
+        font-size: 7px;
+    }
+}
+
+/*Footer*/
+        footer {
+            background-color: darkgreen;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 15px 30px;
+            margin-top: 310px;
+        }
+        
+        .footer-nav {
+            position: absolute;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            font-family: Mojang-Regular;
+            font-size: 12px;
+        }
+
+        .footer-nav a{
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-nav a:hover{
+            color: rgb(145, 202, 46);
+        }
+
+</style>
+</head>
+ 
+<body>
+ 
+<nav class="main-nav">
+    <img src="media/earth_planet_icon_263082.ico" alt="Logo">
+    <a href="6_home.html" class="home">Home</a>
+    <a href="5. profile.html" class="pfp">Profile</a>
+    <a href="18. bio.html">Bio</a>
+    <a href="10. a&b.html">Articles & Blogs</a>
+    <a href="11. chat.html">Chat</a>
+    <a href="12. notifications.html">Notifications</a>
+    <a href="13. sticky notes.html">Sticky Notes</a>
+    <a href="14. reviews.html">Reviews</a>
+    </nav>
+ 
+<!-- Heading -->
+<div class="heading">
+
+ 
+    <h1>My Sticky Notes</h1>
+ 
+</div>
+ 
+<!-- Wishlist Table -->
+<table class="wishlist">
+ 
+    <thead>
+<tr>
+<th></th>
+<th>Product name</th>
+<th>Unit price</th>
+<th>Stock status</th>
+<th></th>
+</tr>
+</thead>
+ 
+    <tbody>
+ 
+        <!-- Product 1 -->
+<tr>
+<td>
+<button class="remove" onclick="this.closest('tr').remove()">♧</button>
+</td>
+ 
+            <td>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=100&h=150&fit=crop" alt="Beanie">
+<span class="product-name">Beanie with Logo</span>
+</div>
+</td>
+ 
+            <td>
+<span class="old-price">$20.00</span>
+<span class="new-price">$18.00</span>
+</td>
+ 
+            <td class="stock">In Stock</td>
+ 
+            <td>
+<div class="actions">
+<div class="date">Added on: December 5, 2019</div>
+<button class="cart-button">Add to cart</button>
+</div>
+</td>
+</tr>
+ 
+        <!-- Product 2 -->
+<tr>
+<td>
+<button class="remove" onclick="this.closest('tr').remove()">♧</button>
+</td>
+ 
+            <td>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1608234807905-4466023792f5?w=100&h=150&fit=crop" alt="Classy shirt">
+<span class="product-name">Classy shirt</span>
+</div>
+</td>
+ 
+            <td>$16.00</td>
+ 
+            <td class="stock">In Stock</td>
+ 
+            <td>
+<div class="actions">
+<div class="date">Added on: December 6, 2019</div>
+<button class="cart-button">Add to cart</button>
+</div>
+</td>
+</tr>
+ 
+        <!-- Product 3 -->
+<tr>
+<td>
+<button class="remove" onclick="this.closest('tr').remove()">♧</button>
+</td>
+ 
+            <td>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=150&fit=crop" alt="Beanie">
+<span class="product-name">Beanie</span>
+</div>
+</td>
+ 
+            <td>
+<span class="old-price">$20.00</span>
+<span class="new-price">$18.00</span>
+</td>
+ 
+            <td class="stock">In Stock</td>
+ 
+            <td>
+<div class="actions">
+<div class="date">Added on: December 6, 2019</div>
+<button class="cart-button">Add to cart</button>
+</div>
+</td>
+</tr>
+ 
+    </tbody>
+ 
+</table>
+
+    <!--Footer-->
+    <footer>
+        <p class="copyright" style="font-family: 'Times New Roman', Times, serif;">&copy; 2026 Routocin</p>
+        <nav class="footer-nav">
+        <a href="15. FAQ.html">FAQ</a>
+        <a href="16. afh.html">Ask for help</a>
+        <a href="17. policies.html">Privacy Policy & Terms</a>
+        </nav>
+    </footer>
+</body>
+</html>
